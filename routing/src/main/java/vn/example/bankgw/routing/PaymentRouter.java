@@ -1,0 +1,26 @@
+package vn.example.bankgw.routing;
+
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import vn.example.bankgw.bankz.BankZClient;
+
+/** Chọn ngân hàng cho từng lệnh thanh toán của ví. */
+@Service
+public class PaymentRouter {
+
+    private final BankZClient bankZ;
+    private final String defaultBank;
+
+    public PaymentRouter(BankZClient bankZ, @Value("${routing.default-bank}") String defaultBank) {
+        this.bankZ = bankZ;
+        this.defaultBank = defaultBank;
+    }
+
+    public Map<String, Object> pay(String requestId, String orderId, long amountVnd) {
+        if (!"bankz".equals(defaultBank)) {
+            throw new IllegalStateException("chưa hỗ trợ ngân hàng " + defaultBank);
+        }
+        return bankZ.charge(requestId, orderId, amountVnd);
+    }
+}
