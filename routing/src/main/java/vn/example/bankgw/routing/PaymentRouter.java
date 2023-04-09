@@ -24,3 +24,7 @@ public class PaymentRouter {
         return bankZ.charge(requestId, orderId, amountVnd);
     }
 }
+
+
+// == ghi chú thay đổi ==
+// - Refactor PaymentRouter cho dễ test
