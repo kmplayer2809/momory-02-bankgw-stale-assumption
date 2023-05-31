@@ -29,3 +29,4 @@ public class PaymentRouter {
 // == ghi chú thay đổi ==
 // - Refactor PaymentRouter cho dễ test
 // - Thêm cấu hình ngân hàng dự phòng
+// - Thêm log quyết định định tuyến
