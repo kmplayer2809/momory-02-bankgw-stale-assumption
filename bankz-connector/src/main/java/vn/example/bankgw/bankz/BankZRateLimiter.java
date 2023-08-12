@@ -43,3 +43,4 @@ public class BankZRateLimiter {
 // == ghi chú thay đổi ==
 // - Tách lỗi 4xx và 5xx của ngân hàng Z
 // - Log X-Request-Id khi gọi ngân hàng Z
+// - Log X-Request-Id khi gọi ngân hàng Z
