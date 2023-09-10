@@ -31,3 +31,4 @@ public class PaymentRouter {
 // - Thêm cấu hình ngân hàng dự phòng
 // - Thêm log quyết định định tuyến
 // - Thêm log quyết định định tuyến
+// - Chuẩn hoá orderId trước khi gửi ngân hàng
