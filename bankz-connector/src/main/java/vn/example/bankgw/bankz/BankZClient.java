@@ -45,3 +45,7 @@ public class BankZClient {
         return http.postForObject(props.getBaseUrl() + "/v2/charge", new HttpEntity<>(body, headers), Map.class);
     }
 }
+
+
+// == ghi chú thay đổi ==
+// - Thêm metric độ trễ gọi ngân hàng Z
