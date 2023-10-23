@@ -33,3 +33,4 @@ public class PaymentRouter {
 // - Thêm log quyết định định tuyến
 // - Chuẩn hoá orderId trước khi gửi ngân hàng
 // - Chuẩn hoá orderId trước khi gửi ngân hàng
+// - Refactor PaymentRouter cho dễ test
