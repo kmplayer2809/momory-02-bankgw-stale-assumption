@@ -53,3 +53,7 @@ public class BankZProperties {
         this.connectTimeoutMs = connectTimeoutMs;
     }
 }
+
+
+// == ghi chú thay đổi ==
+// - Thêm metric độ trễ gọi ngân hàng Z
