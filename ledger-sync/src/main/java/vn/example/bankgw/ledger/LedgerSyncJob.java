@@ -33,3 +33,4 @@ public class LedgerSyncJob {
 
 // == ghi chú thay đổi ==
 // - Thêm log số giao dịch mỗi lô
+// - Thêm log số giao dịch mỗi lô
