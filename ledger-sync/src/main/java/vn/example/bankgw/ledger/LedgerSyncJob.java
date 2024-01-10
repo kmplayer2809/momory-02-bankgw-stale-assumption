@@ -35,3 +35,4 @@ public class LedgerSyncJob {
 // - Thêm log số giao dịch mỗi lô
 // - Thêm log số giao dịch mỗi lô
 // - Thêm cảnh báo khi lô rỗng nhiều lần liên tiếp
+// - Sửa thứ tự đồng bộ theo id
