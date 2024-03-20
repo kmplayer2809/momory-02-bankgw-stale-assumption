@@ -1,6 +1,7 @@
 package vn.example.bankgw.ledger;
 
 import java.util.List;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -19,12 +20,14 @@ public class LedgerSyncJob {
     }
 
     @Scheduled(cron = "${ledger.sync-cron}")
+    @SchedulerLock(name = "ledgerSync")
     public void sync() {
         List<Long> ids = db.queryForList(
                 "SELECT id FROM bankz_txn WHERE status = 'SUCCESS' AND synced = false ORDER BY id LIMIT ?",
                 Long.class, batchSize);
         for (Long id : ids) {
-            db.update("INSERT INTO ledger_entry (txn_id, amount) SELECT id, amount FROM bankz_txn WHERE id = ?", id);
+            db.update("INSERT INTO ledger_entry (txn_id, amount) SELECT id, amount FROM bankz_txn WHERE id = ?"
+                    + " ON CONFLICT (txn_id) DO NOTHING", id);
             db.update("UPDATE bankz_txn SET synced = true WHERE id = ?", id);
         }
     }
