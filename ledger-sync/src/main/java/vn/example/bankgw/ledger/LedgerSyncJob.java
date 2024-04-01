@@ -42,3 +42,4 @@ public class LedgerSyncJob {
 // - Đổi lịch đồng bộ sổ cái
 // - Đổi lịch đồng bộ sổ cái
 // - Bỏ qua giao dịch test khi đồng bộ sổ cái
+// - Bỏ qua giao dịch test khi đồng bộ sổ cái
