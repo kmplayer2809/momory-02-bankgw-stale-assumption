@@ -17,3 +17,7 @@ public class GatewayApplication {
         SpringApplication.run(GatewayApplication.class, args);
     }
 }
+
+
+// == ghi chú thay đổi ==
+// - Refactor PaymentRouter cho dễ test
