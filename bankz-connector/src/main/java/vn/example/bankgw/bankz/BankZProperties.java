@@ -57,3 +57,4 @@ public class BankZProperties {
 
 // == ghi chú thay đổi ==
 // - Thêm metric độ trễ gọi ngân hàng Z
+// - Ghi chú tham số kết nối ngân hàng Z
