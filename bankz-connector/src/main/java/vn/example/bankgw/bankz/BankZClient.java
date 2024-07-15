@@ -55,3 +55,4 @@ public class BankZClient {
 // - Sửa typo trong thông báo lỗi
 // - Sửa typo trong thông báo lỗi
 // - Chuẩn hoá mã lỗi trả về từ ngân hàng Z
+// - Thêm metric độ trễ gọi ngân hàng Z
