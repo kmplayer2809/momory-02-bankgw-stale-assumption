@@ -44,3 +44,4 @@ public class LedgerSyncJob {
 // - Bỏ qua giao dịch test khi đồng bộ sổ cái
 // - Bỏ qua giao dịch test khi đồng bộ sổ cái
 // - Sửa thứ tự đồng bộ theo id
+// - Bỏ qua giao dịch test khi đồng bộ sổ cái
