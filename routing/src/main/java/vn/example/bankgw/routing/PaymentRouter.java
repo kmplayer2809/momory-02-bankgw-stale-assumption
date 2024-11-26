@@ -11,9 +11,12 @@ public class PaymentRouter {
 
     private final BankZClient bankZ;
     private final String defaultBank;
+    private final OverflowQueue overflow;
 
-    public PaymentRouter(BankZClient bankZ, @Value("${routing.default-bank}") String defaultBank) {
+    public PaymentRouter(BankZClient bankZ, @Value("${routing.default-bank}") String defaultBank,
+                         OverflowQueue overflow) {
         this.bankZ = bankZ;
+        this.overflow = overflow;
         this.defaultBank = defaultBank;
     }
 
@@ -21,7 +24,15 @@ public class PaymentRouter {
         if (!"bankz".equals(defaultBank)) {
             throw new IllegalStateException("chưa hỗ trợ ngân hàng " + defaultBank);
         }
-        return bankZ.charge(requestId, orderId, amountVnd);
+        try {
+            return bankZ.charge(requestId, orderId, amountVnd);
+        } catch (BankZClient.BusyException e) {
+            // vượt bankz.max-tps: xếp hàng, không gọi thêm ngân hàng Z (INC-2024-031)
+            if (!overflow.offer(new OverflowQueue.Pending(requestId, orderId, amountVnd))) {
+                throw e;
+            }
+            return Map.of("orderId", orderId, "status", "QUEUED");
+        }
     }
 }
 
