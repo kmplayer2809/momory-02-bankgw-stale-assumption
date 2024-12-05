@@ -57,3 +57,4 @@ public class BankZClient {
 // - Chuẩn hoá mã lỗi trả về từ ngân hàng Z
 // - Thêm metric độ trễ gọi ngân hàng Z
 // - Tách lỗi 4xx và 5xx của ngân hàng Z
+// - Chuẩn hoá mã lỗi trả về từ ngân hàng Z
