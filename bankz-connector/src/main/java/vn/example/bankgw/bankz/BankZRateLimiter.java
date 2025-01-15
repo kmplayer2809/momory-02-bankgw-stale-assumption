@@ -46,3 +46,4 @@ public class BankZRateLimiter {
 // - Log X-Request-Id khi gọi ngân hàng Z
 // - Sửa typo trong thông báo lỗi
 // - Log X-Request-Id khi gọi ngân hàng Z
+// - Thêm header X-Merchant-Id
